@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeCraft Builder — Live ATS Resume Editor</title>
+  <meta name="description" content="Edit your ATS-friendly resume with live A4 preview, template switching, ATS tips, and instant print-to-PDF.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/templates.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body class="builder-body d-flex flex-column min-vh-100">
+  <!-- Skip link -->
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary btn-sm z-3 no-print" href="#builder-form-pane">Skip to resume editor</a>
+
+  <!-- Top Builder Toolbar -->
+  <header class="builder-toolbar bg-white border-bottom sticky-top no-print">
+    <nav class="container-fluid px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2" aria-label="Builder toolbar">
+      <div class="d-flex align-items-center gap-3">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-primary text-decoration-none mb-0" href="index.html">
+          <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
+          <span>ResumeCraft</span>
+        </a>
+        <span id="save-status" class="badge rounded-pill text-bg-light border text-secondary save-status-badge" aria-live="polite">
+          <i class="bi bi-check2-circle text-success me-1" aria-hidden="true"></i>Saved
+        </span>
+      </div>
+
+      <!-- Mobile Form/Preview Toggle -->
+      <div class="btn-group btn-group-sm d-lg-none" role="group" aria-label="Switch mobile view">
+        <button type="button" class="btn btn-primary active" id="mobile-view-form" aria-pressed="true">
+          <i class="bi bi-ui-checks me-1" aria-hidden="true"></i>Editor
+        </button>
+        <button type="button" class="btn btn-outline-primary" id="mobile-view-preview" aria-pressed="false">
+          <i class="bi bi-eye me-1" aria-hidden="true"></i>Preview
+        </button>
+      </div>
+
+      <!-- Template Switcher, Accent Picker & Actions -->
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <!-- Template Switcher -->
+        <div class="btn-group btn-group-sm" role="group" aria-label="Choose resume template" id="template-switcher">
+          <button type="button" class="btn btn-outline-secondary active" data-template="minimalist" aria-pressed="true">Minimalist</button>
+          <button type="button" class="btn btn-outline-secondary" data-template="modern" aria-pressed="false">Modern</button>
+          <button type="button" class="btn btn-outline-secondary" data-template="academic" aria-pressed="false">Academic</button>
+        </div>
+
+        <!-- Modern Accent Color Picker -->
+        <div id="accent-picker-wrap" class="d-none align-items-center gap-1 px-2 py-1 bg-light border rounded" role="group" aria-label="Modern template accent color">
+          <span class="small text-secondary me-1">Accent:</span>
+          <button type="button" class="accent-swatch" data-color="#1e40af" style="background-color: #1e40af;" aria-label="Royal Blue accent" aria-pressed="true"></button>
+          <button type="button" class="accent-swatch" data-color="#0f766e" style="background-color: #0f766e;" aria-label="Teal accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-color="#334155" style="background-color: #334155;" aria-label="Slate accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-color="#881337" style="background-color: #881337;" aria-label="Burgundy accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-color="#14532d" style="background-color: #14532d;" aria-label="Forest Green accent" aria-pressed="false"></button>
+        </div>
+
+        <!-- Data Utilities Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="utilitiesMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-sliders me-1" aria-hidden="true"></i>Data
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="utilitiesMenuBtn">
+            <li>
+              <button class="dropdown-item" type="button" id="btn-load-sample">
+                <i class="bi bi-magic me-2 text-primary" aria-hidden="true"></i>Load Sample Data
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" id="btn-export-json">
+                <i class="bi bi-download me-2 text-secondary" aria-hidden="true"></i>Export JSON Backup
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" id="btn-import-json">
+                <i class="bi bi-upload me-2 text-secondary" aria-hidden="true"></i>Import JSON Backup
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger" type="button" id="btn-clear-all" data-bs-toggle="modal" data-bs-target="#clearConfirmModal">
+                <i class="bi bi-trash3 me-2" aria-hidden="true"></i>Clear All Data
+              </button>
+            </li>
+          </ul>
+          <input type="file" id="import-json-input" accept="application/json,.json" class="d-none" aria-label="Import resume JSON file">
+        </div>
+
+        <!-- Download PDF Button -->
+        <button type="button" class="btn btn-primary btn-sm px-3 fw-semibold" id="btn-download-pdf" data-bs-toggle="modal" data-bs-target="#printTipModal">
+          <i class="bi bi-filetype-pdf me-1" aria-hidden="true"></i>Download PDF
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Split Workspace -->
+  <main class="container-fluid builder-main flex-grow-1">
+    <div class="row g-0 h-100">
+      <!-- Left Column: Structured Form Panels + ATS Tips -->
+      <section id="builder-form-pane" class="col-12 col-lg-5 builder-pane-form p-3 bg-white border-end no-print" aria-label="Resume editor form">
+        <div class="accordion" id="resumeAccordion">
+          <!-- 1. Personal Info -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingPersonal">
+              <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePersonal" aria-expanded="true" aria-controls="collapsePersonal">
+                <i class="bi bi-person-vcard me-2" aria-hidden="true"></i>Personal Info
+              </button>
+            </h2>
+            <div id="collapsePersonal" class="accordion-collapse collapse show" aria-labelledby="headingPersonal" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <label for="personal-fullName" class="form-label">Full Name</label>
+                    <input type="text" class="form-control form-control-sm" id="personal-fullName" data-personal="fullName" placeholder="e.g., Aarav Sharma" autocomplete="name">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="personal-jobTitle" class="form-label">Job Title / Target Role</label>
+                    <input type="text" class="form-control form-control-sm" id="personal-jobTitle" data-personal="jobTitle" placeholder="e.g., Junior Software Engineer">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="personal-email" class="form-label">Email</label>
+                    <input type="email" class="form-control form-control-sm" id="personal-email" data-personal="email" placeholder="e.g., aarav.sharma@example.com" autocomplete="email">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="personal-phone" class="form-label">Phone</label>
+                    <input type="tel" class="form-control form-control-sm" id="personal-phone" data-personal="phone" placeholder="e.g., +91 98765 43210" autocomplete="tel">
+                  </div>
+                  <div class="col-12">
+                    <label for="personal-location" class="form-label">City / Country</label>
+                    <input type="text" class="form-control form-control-sm" id="personal-location" data-personal="location" placeholder="e.g., Bengaluru, India">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="personal-linkedin" class="form-label">LinkedIn</label>
+                    <input type="text" class="form-control form-control-sm" id="personal-linkedin" data-personal="linkedin" placeholder="linkedin.com/in/username">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="personal-github" class="form-label">GitHub / Portfolio</label>
+                    <input type="text" class="form-control form-control-sm" id="personal-github" data-personal="github" placeholder="github.com/username">
+                  </div>
+                  <div class="col-12 mt-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <label for="personal-summary" class="form-label mb-1">Professional Summary</label>
+                      <span id="summary-char-count" class="small text-secondary" aria-live="polite">0 / 600 chars</span>
+                    </div>
+                    <textarea class="form-control form-control-sm" id="personal-summary" data-personal="summary" rows="3" placeholder="Concise 2–3 sentence overview highlighting your strengths, tech stack, and career focus."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Education -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingEducation">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEducation" aria-expanded="false" aria-controls="collapseEducation">
+                <i class="bi bi-mortarboard me-2" aria-hidden="true"></i>Education
+              </button>
+            </h2>
+            <div id="collapseEducation" class="accordion-collapse collapse" aria-labelledby="headingEducation" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div id="education-list"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" id="add-education-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Education
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Work Experience / Internships -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingExperience">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExperience" aria-expanded="false" aria-controls="collapseExperience">
+                <i class="bi bi-briefcase me-2" aria-hidden="true"></i>Work Experience &amp; Internships
+              </button>
+            </h2>
+            <div id="collapseExperience" class="accordion-collapse collapse" aria-labelledby="headingExperience" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div id="experience-list"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" id="add-experience-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Experience
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Projects -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingProjects">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProjects" aria-expanded="false" aria-controls="collapseProjects">
+                <i class="bi bi-code-square me-2" aria-hidden="true"></i>Projects
+              </button>
+            </h2>
+            <div id="collapseProjects" class="accordion-collapse collapse" aria-labelledby="headingProjects" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div id="projects-list"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" id="add-project-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Project
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Skills -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingSkills">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSkills" aria-expanded="false" aria-controls="collapseSkills">
+                <i class="bi bi-tags me-2" aria-hidden="true"></i>Skills
+              </button>
+            </h2>
+            <div id="collapseSkills" class="accordion-collapse collapse" aria-labelledby="headingSkills" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div class="row g-2 align-items-end mb-3">
+                  <div class="col-sm-4">
+                    <label for="skill-group-select" class="form-label">Category</label>
+                    <select id="skill-group-select" class="form-select form-select-sm">
+                      <option value="Languages">Languages</option>
+                      <option value="Frameworks">Frameworks</option>
+                      <option value="Tools">Tools</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-8">
+                    <label for="skill-input" class="form-label">Add Skill (Enter or comma)</label>
+                    <div class="input-group input-group-sm">
+                      <input type="text" class="form-control" id="skill-input" placeholder="e.g., Python, React, Docker">
+                      <button class="btn btn-primary" type="button" id="add-skill-btn">Add</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="skills-groups-container" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Certifications (Optional) -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingCertifications">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCertifications" aria-expanded="false" aria-controls="collapseCertifications">
+                <i class="bi bi-award me-2" aria-hidden="true"></i>Certifications <span class="badge text-bg-light border text-secondary ms-2 fw-normal">Optional</span>
+              </button>
+            </h2>
+            <div id="collapseCertifications" class="accordion-collapse collapse" aria-labelledby="headingCertifications" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div id="certifications-list"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" id="add-certification-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Certification
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Achievements (Optional) -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAchievements">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAchievements" aria-expanded="false" aria-controls="collapseAchievements">
+                <i class="bi bi-trophy me-2" aria-hidden="true"></i>Achievements <span class="badge text-bg-light border text-secondary ms-2 fw-normal">Optional</span>
+              </button>
+            </h2>
+            <div id="collapseAchievements" class="accordion-collapse collapse" aria-labelledby="headingAchievements" data-bs-parent="#resumeAccordion">
+              <div class="accordion-body">
+                <div id="achievements-list"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" id="add-achievement-btn">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Achievement
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATS Tips & Score Panel -->
+        <aside class="card border mt-3 ats-tips-card" aria-label="ATS readiness checklist">
+          <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+            <span class="fw-semibold small text-dark">
+              <i class="bi bi-check2-all text-primary me-1" aria-hidden="true"></i>ATS Readiness Score
+            </span>
+            <span id="ats-score-value" class="badge text-bg-primary">0 / 100</span>
+          </div>
+          <div class="card-body py-2 px-3">
+            <div class="progress mb-2" style="height: 6px;" role="progressbar" aria-label="ATS readiness score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ats-score-progress">
+              <div class="progress-bar bg-primary" id="ats-score-bar" style="width: 0%;"></div>
+            </div>
+            <ul id="ats-checklist" class="list-unstyled mb-0 d-flex flex-column gap-1"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Right Column: Live A4 Preview -->
+      <section id="builder-preview-pane" class="col-12 col-lg-7 builder-pane-preview p-3 p-md-4 d-none d-lg-block" aria-label="Live A4 resume preview">
+        <div class="preview-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+          <div class="d-flex align-items-center gap-2 small text-secondary">
+            <span class="badge text-bg-white border text-dark">A4 &bull; 210 &times; 297 mm</span>
+            <span id="preview-zoom-label">Scale: 100%</span>
+          </div>
+          <span id="page-fit-badge" class="badge text-bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+            Fits on 1 page
+          </span>
+        </div>
+
+        <div id="overflow-warning" class="alert alert-warning d-none align-items-center gap-2 py-2 px-3 small overflow-alert no-print" role="alert">
+          <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
+          <div>
+            <strong>Page overflow warning:</strong> Your resume exceeds 1 A4 page. Consider tightening bullet points or switching to the compact Academic layout.
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div id="a4-scale-wrapper" class="a4-scale-wrapper">
+            <article id="resume-preview" class="a4-page resume-document template-minimalist" aria-label="Rendered resume document">
+              <!-- Populated dynamically by preview.js -->
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Print Tip Modal -->
+  <div class="modal fade no-print" id="printTipModal" tabindex="-1" aria-labelledby="printTipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="printTipModalLabel">
+            <i class="bi bi-printer text-primary me-2" aria-hidden="true"></i>Ready to Save as PDF
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info mb-3 small">
+            <i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>
+            <strong>Tip:</strong> In the print dialog choose <strong>'Save as PDF'</strong>, and turn off <strong>Headers and footers</strong>.
+          </div>
+          <p class="small text-secondary mb-0">
+            Your resume prints as real, selectable A4 text with all editor controls automatically hidden.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm px-3" id="btn-confirm-print">
+            <i class="bi bi-filetype-pdf me-1" aria-hidden="true"></i>Open Print Dialog
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div class="modal fade no-print" id="clearConfirmModal" tabindex="-1" aria-labelledby="clearConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="clearConfirmModalLabel">Clear All Resume Data?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 text-secondary">
+            This will erase all your current resume entries and reset your locally saved draft. Export a JSON backup first if you want to keep a copy.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-clear">Yes, Clear Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="status-toast-container" class="toast-container position-fixed bottom-0 end-0 p-3 no-print" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

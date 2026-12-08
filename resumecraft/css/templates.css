@@ -1,0 +1,259 @@
+/* ResumeCraft — ATS-Friendly Single-Column Resume Templates */
+
+.resume-document {
+  --rc-accent: #1e40af;
+  color: #111827;
+  font-size: 10.2pt;
+  line-height: 1.42;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.resume-document * {
+  box-sizing: border-box;
+}
+
+.resume-header {
+  margin-bottom: 12px;
+}
+
+.resume-name {
+  margin: 0 0 2px;
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.resume-title {
+  margin: 0 0 6px;
+  font-size: 11pt;
+  font-weight: 500;
+  color: #374151;
+}
+
+.resume-contact {
+  margin: 0;
+  font-size: 9.2pt;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.resume-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resume-section {
+  margin-top: 12px;
+}
+
+.resume-section-heading {
+  margin: 0 0 6px;
+  font-size: 10.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 3px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.resume-summary {
+  margin: 0;
+  color: #1f2937;
+}
+
+.resume-entry {
+  margin-bottom: 9px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.resume-entry-primary {
+  font-weight: 700;
+  font-size: 10.3pt;
+  color: #111827;
+}
+
+.resume-entry-meta {
+  font-size: 9.2pt;
+  color: #4b5563;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resume-entry-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 9.6pt;
+  color: #374151;
+  margin-bottom: 3px;
+}
+
+.resume-entry-link {
+  font-size: 9pt;
+  color: #1f2937;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.resume-entry-note {
+  margin: 2px 0 0;
+  font-size: 9.5pt;
+  color: #1f2937;
+}
+
+.resume-bullets {
+  margin: 3px 0 0;
+  padding-left: 16px;
+}
+
+.resume-bullets li {
+  margin-bottom: 2px;
+  color: #1f2937;
+}
+
+.resume-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.resume-skills-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-skills-list li {
+  margin-bottom: 3px;
+}
+
+.resume-skills-list li:last-child {
+  margin-bottom: 0;
+}
+
+.resume-skill-group-label {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* =========================================================
+   TEMPLATE 1: MINIMALIST
+   Single column, clean sans-serif, thin dividers, max ATS safety
+   ========================================================= */
+.template-minimalist {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.template-minimalist .resume-header {
+  border-bottom: 1.5px solid #1f2937;
+  padding-bottom: 10px;
+}
+
+.template-minimalist .resume-name {
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.template-minimalist .resume-section-heading {
+  color: #0f172a;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* =========================================================
+   TEMPLATE 2: MODERN
+   Single column, accent color header bar, bold headings
+   ========================================================= */
+.template-modern {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.template-modern .resume-header {
+  background-color: var(--rc-accent);
+  color: #ffffff;
+  padding: 14px 16px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.template-modern .resume-name {
+  color: #ffffff;
+}
+
+.template-modern .resume-title {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.template-modern .resume-contact,
+.template-modern .resume-contact a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.template-modern .resume-section-heading {
+  color: var(--rc-accent);
+  border-bottom: 2px solid var(--rc-accent);
+  font-size: 11pt;
+}
+
+.template-modern .resume-entry-link {
+  color: var(--rc-accent);
+}
+
+/* =========================================================
+   TEMPLATE 3: ACADEMIC
+   Times-style serif, compact spacing, education & projects first
+   ========================================================= */
+.template-academic {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.34;
+}
+
+.template-academic .resume-header {
+  text-align: center;
+  border-bottom: 1.5px solid #000000;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.template-academic .resume-name {
+  font-size: 19pt;
+  color: #000000;
+}
+
+.template-academic .resume-title {
+  color: #111827;
+  font-style: italic;
+}
+
+.template-academic .resume-contact {
+  color: #111827;
+}
+
+.template-academic .resume-section {
+  margin-top: 9px;
+}
+
+.template-academic .resume-section-heading {
+  color: #000000;
+  border-bottom: 1px solid #000000;
+  font-size: 10.5pt;
+  margin-bottom: 5px;
+  padding-bottom: 2px;
+}
+
+.template-academic .resume-entry {
+  margin-bottom: 7px;
+}

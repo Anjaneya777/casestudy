@@ -1,0 +1,80 @@
+/* ResumeCraft — Print-to-PDF Stylesheet */
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide all application chrome, forms, alerts, modals, and toolbars */
+  .no-print,
+  .builder-toolbar,
+  .builder-pane-form,
+  .preview-toolbar,
+  .ats-tips-card,
+  .overflow-alert,
+  .modal,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .builder-main,
+  .builder-main > .row,
+  .builder-pane-preview,
+  .preview-stage,
+  .a4-scale-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .a4-page {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+  }
+
+  .a4-page.is-overflowing::after {
+    display: none !important;
+  }
+
+  .resume-section-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

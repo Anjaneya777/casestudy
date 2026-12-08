@@ -1,0 +1,289 @@
+/* ResumeCraft — Application UI Styles */
+
+:root {
+  --rc-bg-canvas: #f1f5f9;
+  --rc-border-subtle: #e2e8f0;
+  --rc-primary: #2563eb;
+  --rc-shadow-paper: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f8fafc;
+}
+
+.tracking-tight {
+  letter-spacing: -0.02em;
+}
+
+/* Landing page hero & template thumbnails */
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.template-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.template-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Miniature HTML/CSS resume thumbnails on index.html */
+.mini-resume {
+  width: 100%;
+  max-width: 240px;
+  min-height: 280px;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  user-select: none;
+}
+
+.mini-resume-academic {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.mini-name {
+  font-size: 0.85rem;
+}
+
+.mini-subtext {
+  font-size: 0.58rem;
+  color: #64748b;
+}
+
+.mini-modern-bar {
+  background-color: #1e40af;
+  padding: 0.5rem 0.6rem;
+  border-radius: 3px;
+}
+
+.mini-role {
+  font-size: 0.58rem;
+}
+
+.mini-section-title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #334155;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.1rem;
+}
+
+.mini-modern-heading {
+  color: #1e40af;
+  border-bottom: 2px solid #1e40af;
+}
+
+.mini-academic-heading {
+  text-transform: uppercase;
+  border-bottom: 1px solid #0f172a;
+  color: #0f172a;
+}
+
+.mini-line {
+  height: 5px;
+  border-radius: 2px;
+  background-color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+.mini-line-bold {
+  height: 6px;
+  border-radius: 2px;
+  background-color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.w-60 { width: 60%; }
+.w-65 { width: 65%; }
+.w-70 { width: 70%; }
+.w-80 { width: 80%; }
+.w-85 { width: 85%; }
+.w-90 { width: 90%; }
+.w-95 { width: 95%; }
+
+/* Builder workspace layout */
+.builder-body {
+  background-color: var(--rc-bg-canvas);
+}
+
+.builder-toolbar {
+  z-index: 1020;
+}
+
+.builder-main {
+  min-height: calc(100vh - 58px);
+}
+
+@media (min-width: 992px) {
+  .builder-pane-form {
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .builder-pane-preview {
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+}
+
+/* Accordion & form entry cards */
+.accordion-button:not(.collapsed) {
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.2);
+}
+
+.entry-card {
+  background-color: #f8fafc;
+  border: 1px solid var(--rc-border-subtle);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+}
+
+.entry-card + .entry-card {
+  margin-top: 0.75rem;
+}
+
+/* Skill tags */
+.skill-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2rem;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+}
+
+.skill-chip-remove {
+  background: none;
+  border: none;
+  color: #0369a1;
+  padding: 0;
+  line-height: 1;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-chip-remove:hover,
+.skill-chip-remove:focus-visible {
+  color: #0c4a6e;
+}
+
+/* Accent color swatch buttons */
+.accent-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.accent-swatch:hover {
+  transform: scale(1.1);
+}
+
+.accent-swatch[aria-pressed="true"] {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px #ffffff inset;
+}
+
+/* Preview Canvas & A4 Scaling */
+.preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.a4-scale-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  background-color: #ffffff;
+  box-shadow: var(--rc-shadow-paper);
+  transform-origin: top center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 14mm 15mm;
+  position: relative;
+}
+
+/* Visual fold indicator at 297mm when content overflows 1 page */
+.a4-page.is-overflowing::after {
+  content: "Page 1 limit (297mm) exceeded";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 297mm;
+  border-top: 2px dashed #dc2626;
+  color: #dc2626;
+  font-size: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: right;
+  padding: 2px 12px 0;
+  pointer-events: none;
+}
+
+/* ATS Tips Score & Checklist */
+.ats-check-item {
+  font-size: 0.85rem;
+}
+
+/* Save indicator pulse */
+.save-status-badge {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* Accessibility contrast helpers */
+.form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #1e293b;
+}
+
+.btn-icon-sm {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
